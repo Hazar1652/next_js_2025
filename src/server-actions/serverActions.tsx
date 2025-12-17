@@ -1,6 +1,9 @@
 'use server';
 
-export const saveAction = async (formData: FormData) => {
+import {ICar} from "@/models/ICar";
+import {revalidatePath} from "next/cache";
+
+export const saveAction = async (formData: FormData):Promise<void> => {
     const car = {
         brand: String(formData.get('brand')),
         price: Number(formData.get('price')),
@@ -28,5 +31,15 @@ export const saveAction = async (formData: FormData) => {
 
     const data = await response.json();
     console.log('CREATED CAR:', data);
-    return data;
+    revalidatePath('/cars');
 };
+
+
+export const getAllCars = async ():Promise<ICar[]> => {
+    const response = await fetch(
+        'http://185.69.152.209/carsAPI/v1/cars',
+    );
+    const cars = await response.json();
+    return cars;
+};
+

@@ -1,0 +1,9 @@
+.list {
+    display: flex;
+    flex-wrap: wrap;        /* Головна властивість для сітки */
+    justify-content: center; /* Центруємо картки на сторінці */
+    gap: 20px;
+    list-style: none;
+    padding: 20px;
+    margin: 0;
+}

@@ -1,0 +1,63 @@
+/* Контейнер для центрування форми на сторінці */
+.container {
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+/* Сама картка форми */
+.formCard {
+    background-color: #222121;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    width: 100%;
+    max-width: 400px; /* Обмеження ширини */
+    display: flex;
+    flex-direction: column;
+    gap: 15px; /* Відступ між елементами */
+}
+
+/* Стилізація інпутів */
+.input {
+    padding: 12px 15px;
+    border-radius: 6px;
+    border: 1px solid #444;
+    background-color: #333;
+    color: #e0e0e0;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.input::placeholder {
+    color: #888;
+}
+
+.input:focus {
+    border-color: #0070f3; 
+    background-color: #3a3a3a;
+}
+
+/* Кнопка */
+.button {
+    padding: 12px;
+    margin-top: 10px;
+    background-color: #e0e0e0;
+    color: #222121;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+    text-transform: uppercase;
+}
+
+.button:hover {
+    background-color: #fff;
+}
+
+.button:active {
+    transform: scale(0.98);
+}

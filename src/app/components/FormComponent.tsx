@@ -2,39 +2,64 @@
 import {joiResolver} from "@hookform/resolvers/joi";
 import {UserValidator} from "@/app/components/userValidator";
 import {useForm} from "react-hook-form";
+
 interface IFormProps {
     username: string;
     password: string;
     age: number;
 }
 
-const FormComponent =  ()=>{
-    const {handleSubmit, register, formState:{errors, isValid}}
-    = useForm<IFormProps>({
-        mode:'all',
+const FormComponent = () => {
+    const {handleSubmit, register, formState: {errors, isValid}}
+        = useForm<IFormProps>({
+        mode: 'all',
         resolver: joiResolver(UserValidator)
     });
 
     const customHandler = (formDataProps: IFormProps) => {
-      console.log(formDataProps);
+        console.log(formDataProps);
     };
     return (
         <div>
-            <form onSubmit={handleSubmit(customHandler)}>
-                <label>
-                    <input type="text" {...register('username')}/>
-                    {errors.username && <div>{errors.username.message}</div>}
+            <form className="form" onSubmit={handleSubmit(customHandler)}>
+                <label className="form-field">
+                    <input
+                        type="text"
+                        placeholder="Username"
+                        {...register('username')}
+                    />
+                    {errors.username && (
+                        <span className="form-error">{errors.username.message}</span>
+                    )}
                 </label>
-                <label>
-                    <input type="text" {...register('password')}/>
-                    {errors.password && <div>{errors.password.message}</div>}
+
+                <label className="form-field">
+                    <input
+                        type="password"
+                        placeholder="Password"
+                        {...register('password')}
+                    />
+                    {errors.password && (
+                        <span className="form-error">{errors.password.message}</span>
+                    )}
                 </label>
-                <label>
-                    <input type="number" {...register('age')}/>
-                    {errors.age && <div>{errors.age.message}</div>}
+
+                <label className="form-field">
+                    <input
+                        type="number"
+                        placeholder="Age"
+                        {...register('age')}
+                    />
+                    {errors.age && (
+                        <span className="form-error">{errors.age.message}</span>
+                    )}
                 </label>
-                <button disabled={!isValid}>Send</button>
+
+                <button className="form-btn" disabled={!isValid}>
+                    Send
+                </button>
             </form>
+
         </div>
     )
 }

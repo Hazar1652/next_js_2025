@@ -1,7 +1,10 @@
 'use client'
-import {joiResolver} from "@hookform/resolvers/joi";
+
+import { useForm } from "react-hook-form";
+import { joiResolver } from "@hookform/resolvers/joi";
 import {UserValidator} from "@/app/components/userValidator";
-import {useForm} from "react-hook-form";
+import {registerUser} from "@/app/components/registerAction";
+
 
 interface IFormProps {
     username: string;
@@ -10,19 +13,33 @@ interface IFormProps {
 }
 
 const FormComponent = () => {
-    const {handleSubmit, register, formState: {errors, isValid}}
-        = useForm<IFormProps>({
+    const {
+        handleSubmit,
+        register,
+        formState: { errors, isValid, isSubmitting },
+        reset
+    } = useForm<IFormProps>({
         mode: 'all',
         resolver: joiResolver(UserValidator)
     });
 
-    const customHandler = (formDataProps: IFormProps) => {
-        console.log(formDataProps);
+    const customHandler = async (data: IFormProps) => {
+        // Викликаємо серверну дію
+        const result = await registerUser(data);
+
+        if (result.success) {
+            alert("Success: " + result.message);
+            reset(); // Очистити форму
+        } else {
+            alert("Error: " + result.message);
+        }
     };
+
     return (
         <div>
             <form className="form" onSubmit={handleSubmit(customHandler)}>
                 <label className="form-field">
+                    <div>Username</div>
                     <input
                         type="text"
                         placeholder="Username"
@@ -34,6 +51,7 @@ const FormComponent = () => {
                 </label>
 
                 <label className="form-field">
+                    <div>Password</div>
                     <input
                         type="password"
                         placeholder="Password"
@@ -45,22 +63,23 @@ const FormComponent = () => {
                 </label>
 
                 <label className="form-field">
+                    <div>Age</div>
                     <input
                         type="number"
                         placeholder="Age"
-                        {...register('age')}
+                        {...register('age', { valueAsNumber: true })}
                     />
                     {errors.age && (
                         <span className="form-error">{errors.age.message}</span>
                     )}
                 </label>
 
-                <button className="form-btn" disabled={!isValid}>
-                    Send
+                <button className="form-btn" disabled={!isValid || isSubmitting}>
+                    {isSubmitting ? 'Sending...' : 'Send'}
                 </button>
             </form>
-
         </div>
     )
 }
+
 export default FormComponent;

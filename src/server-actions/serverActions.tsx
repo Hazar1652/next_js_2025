@@ -1,45 +1,34 @@
+// src/server-actions/serverActions.ts
 'use server';
 
-import {ICar} from "@/models/ICar";
-import {revalidatePath} from "next/cache";
+import { revalidatePath } from "next/cache";
+import { ICar } from "@/models/ICar";
+import { carService } from "@/services/car.service";
 
-export const saveAction = async (formData: FormData):Promise<void> => {
-    const car = {
-        brand: String(formData.get('brand')),
-        price: Number(formData.get('price')),
-        year: Number(formData.get('year')),
-    };
 
-    const response = await fetch(
-        'http://185.69.152.209/carsAPI/v1/cars',
-        {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify(car),
-            cache: 'no-store',
-        }
-    );
+export interface ICarForm {
+    brand: string;
+    price: number;
+    year: number;
+}
 
-    if (!response.ok) {
-        const text = await response.text();
-        console.error('STATUS:', response.status);
-        console.error('RESPONSE:', text);
-        throw new Error('Помилка при збереженні');
+export const saveAction = async (carData: ICarForm) => {
+    try {
+        const newCar = await carService.create(carData);
+        console.log('CREATED CAR:', newCar);
+        revalidatePath('/cars');
+        return { success: true, message: 'Car created successfully!' };
+    } catch (e: any) {
+        console.error("Server Action Error:", e.message);
+        return { success: false, message: e.message || 'Failed to save car' };
     }
-
-    const data = await response.json();
-    console.log('CREATED CAR:', data);
-    revalidatePath('/cars');
 };
 
-
-export const getAllCars = async ():Promise<ICar[]> => {
-    const response = await fetch(
-        'http://185.69.152.209/carsAPI/v1/cars',
-    );
-    const cars = await response.json();
-    return cars;
+export const getAllCars = async (): Promise<ICar[]> => {
+    try {
+        return await carService.getAll();
+    } catch (error) {
+        console.error("Failed to get cars", error);
+        return [];
+    }
 };
-
